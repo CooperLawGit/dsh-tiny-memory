@@ -1,0 +1,33 @@
+# dsh-tiny-memory —— 热层记忆：极小 + 按需召回
+#
+# 设计要点
+#   热层 MEMORY.md 每轮整份注入，越大越慢、越易打断前缀缓存。本插件把它压到极小
+#   （默认 ≤1500 字符），把细节搬进不注入的归档；再在每轮第一步用**本地关键词打分**
+#   把与当前问题相关的归档片段按需注入（零 LLM、毫秒级、命中才注入）。
+#   热路径只有一次 fs.stat + 长度比较 + 纯字符串打分；LLM 只在空闲下沉时用，且有节流。
+#
+# 安装：在插件市场安装，或 dsh plugin add github:CooperLawGit/dsh-tiny-memory
+# 卸载：在插件市场卸载，或 dsh plugin remove dsh-tiny-memory
+#
+# 配置（全部可省）：
+#   path               热层文件；相对路径按会话工作目录解析，默认 'MEMORY.md'，也可写绝对路径
+#   archivePath        归档文件；默认＝热层同目录、同名 + "-archive.md"（不注入）
+#   hotMaxChars        热层上限，超过即下沉（默认 1500）
+#   auto               空闲时自动下沉（默认 true）
+#   minIntervalMs      自动下沉最小间隔（默认 600000 = 10 分钟）
+#   dailyLimit         每日自动下沉上限（默认 8）
+#   keepBackups        热层快照保留份数（默认 5）
+#   protectSections    这些章节的条目永不下沉（默认 环境 / 用户偏好 / 待办）
+#   recallEnabled      按需召回总开关（默认 true）
+#   recallMinHits      至少命中的特征数（默认 3）
+#   recallMinCoverage  命中特征占查询的比例下限（默认 0.15）
+#   recallMaxEntries   单次最多注入条数（默认 3）
+#   recallMaxChars     注入块字符上限（默认 1000）
+#   recallEntryChars   单条截断上限（默认 400）
+#   provider/model     下沉决策用的模型；缺省取 agentDefaultModel 当前选择
+- insert:
+    - id: tiny-memory
+      name: 'dsh-tiny-memory'
+      config:
+        path: 'MEMORY.md'
+        hotMaxChars: 1500

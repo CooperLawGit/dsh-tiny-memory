@@ -1,0 +1,5 @@
+node_modules/
+MEMORY.md
+MEMORY-archive.md
+MEMORY.md.bak-*
+*.log

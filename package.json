@@ -1,0 +1,33 @@
+{
+  "name": "dsh-tiny-memory",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "热层记忆极简化：MEMORY.md 保持极小（默认 ≤1500 字符），细节下沉到不注入的归档，并按需召回——本地关键词打分，命中才注入，不命中零成本。",
+  "keywords": [
+    "记忆",
+    "memory",
+    "tiny",
+    "上下文",
+    "token",
+    "按需召回",
+    "recall",
+    "dsh-plugin",
+    "deepseek-harness"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CooperLawGit/dsh-tiny-memory.git"
+  },
+  "homepage": "https://github.com/CooperLawGit/dsh-tiny-memory#readme",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
